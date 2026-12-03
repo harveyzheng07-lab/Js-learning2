@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ruins Escape</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./src/index.js"></script>
+</head>
+<body>
+  <main id="shell">
+    <header><a href="./">Ruins Escape</a><button id="fullscreen" type="button">Fullscreen</button></header>
+    <p id="fullscreen-status" role="status"></p>
+    <section id="welcome">
+      <div class="hero-art" aria-hidden="true"></div>
+      <div class="intro"><h1>Ruins Escape</h1><p>Find the gold key and reach the gate before your health runs out.</p><button id="start" type="button">Enter the ruins</button></div>
+    </section>
+    <section id="play" hidden>
+      <div class="hud"><strong id="health"></strong><span>Inventory · <span id="inventory"></span></span></div>
+      <div id="map" tabindex="0" aria-label="Ruins map"></div>
+      <p class="controls"><kbd>↑ ↓ ← →</kbd> Move <kbd>E</kbd> Pick up <kbd>U</kbd> Use potion</p>
+      <ul class="legend" aria-label="Map legend"><li>Explorer</li><li>Gold key</li><li>Potion</li><li>Spikes</li><li>Exit</li></ul>
+      <p id="status" role="status"></p>
+      <div id="ending" hidden><h2 id="result"></h2><button id="restart" type="button">Play again</button></div>
+    </section>
+  </main>
+</body>
+</html>

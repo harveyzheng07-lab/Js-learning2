@@ -1,0 +1,51 @@
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+:root { color-scheme: dark; font-family: system-ui, sans-serif; background: #0a1416; color: #e7ebe4; }
+body { margin: 0; }
+#shell { min-height: 100vh; background: radial-gradient(ellipse at top, #203a3b, #0a1416 72%); overflow: auto; padding: 1rem max(1rem, calc((100vw - 64rem) / 2)); }
+header, .hud { display: flex; justify-content: space-between; align-items: center; gap: .75rem; }
+header a { color: #e7ebe4; text-decoration: none; font-weight: 700; }
+button { cursor: pointer; background: #deb77a; color: #172021; border: 0; border-radius: .35rem; padding: .65rem 1rem; font: inherit; font-weight: 700; }
+button:focus-visible, #map:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+#welcome { display: grid; grid-template-columns: 1fr 1fr; margin: 6vh auto; border: 1px solid #416060; }
+.hero-art { min-height: 18rem; background: #193237 url("./assets/ruins.png") no-repeat 100% 0 / 300% 200%; }
+.intro { align-content: center; padding: clamp(1rem, 5vw, 4rem); }
+h1 { margin: 0; font: 700 clamp(2rem, 6vw, 4rem)/1 Georgia, serif; }
+#play { max-width: 32rem; margin: auto; position: relative; }
+.hud { margin: 1rem 0; font-size: .88rem; }
+#map { display: grid; grid-template-columns: repeat(6, 1fr); gap: 2px; background: #0b1718; border: 2px solid #416060; }
+.tile { position: relative; aspect-ratio: 1; background: #234346 url("./assets/ruins.png") no-repeat 0 0 / 300% 200%; display: grid; place-items: center; }
+.tile-wall { background-color: #14272b; background-position: 50% 0%; }
+.tile-exit { background-color: #405e3f; background-position: 100% 0%; }
+.tile-trap { background-color: #713e3b; background-position: 0% 100%; }
+.tile-key { background-color: #79603f; background-position: 50% 100%; animation: glimmer 2s infinite alternate; }
+.tile-potion { background-color: #633840; background-position: 100% 100%; }
+.explorer { display: grid; place-items: center; width: 57%; aspect-ratio: 1; border-radius: 50%; background: #c7eff4; color: #174149; border: 2px solid #103038; box-shadow: 0 2px 8px #061619; font-size: clamp(.7rem, 3vw, 1.5rem); z-index: 1; }
+.hurt { animation: shake .35s ease-in-out; }
+.controls { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem; font-size: .85rem; }
+kbd { border: 1px solid #598180; border-radius: .25rem; padding: .1rem .35rem; }
+#status { min-height: 1.4em; }
+#ending { position: absolute; top: 35%; left: 10%; right: 10%; padding: 1rem; text-align: center; background: #11292b; border: 1px solid #deb77a; animation: appear .4s ease-out both; }
+@keyframes glimmer { to { filter: brightness(1.4); } }
+@keyframes shake { 25% { transform: translateX(-5px); background: #f58979; } 75% { transform: translateX(5px); } }
+@keyframes appear { from { opacity: 0; transform: translateY(12px); } }
+@media (max-width: 640px) { #welcome { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; } }
+
+header { min-height: 3.2rem; padding-bottom: .6rem; border-bottom: 1px solid #416060; }
+header button { background: transparent; border: 1px solid #719392; color: #e7ebe4; }
+#welcome { border-radius: .8rem; overflow: hidden; box-shadow: 0 16px 48px #040b0c80; }
+.intro { background: #142729; }
+.intro p { line-height: 1.6; color: #d4e1da; }
+#play { max-width: min(37rem, calc((100dvh - 10rem))); min-width: min(100%, 22rem); }
+.hud { background: #142729; border: 1px solid #416060; border-radius: .45rem; padding: .65rem .8rem; }
+#health { color: #f6ca8a; white-space: nowrap; }
+#map { border-radius: .4rem; overflow: hidden; }
+.legend { display: flex; flex-wrap: wrap; gap: .35rem .85rem; list-style: none; padding: 0; margin: .7rem 0; font-size: .78rem; color: #cbdad3; }
+.legend li { display: flex; align-items: center; gap: .3rem; }
+.legend li::before { content: ''; width: .62rem; height: .62rem; border-radius: .15rem; background: #deb77a; }
+.legend li:nth-child(1)::before { background: #c7eff4; border-radius: 50%; }
+.legend li:nth-child(3)::before { background: #f48086; }
+.legend li:nth-child(4)::before { background: #889798; }
+.legend li:nth-child(5)::before { background: #80bc9d; }
+#status { color: #f6ca8a; }

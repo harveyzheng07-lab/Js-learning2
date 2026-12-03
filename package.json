@@ -1,0 +1,7 @@
+{
+  "name": "ruins-escape",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "vitest run", "lint": "eslint .", "start": "vite" },
+  "devDependencies": { "eslint": "^10.8.0", "@eslint/js": "^10.0.1", "vitest": "^4.1.10", "vite": "npm:vite@^8" }
+}
